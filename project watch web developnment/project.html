@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rolex | Swiss Luxury Watches</title>
+  <meta name="description" content="Discover timeless precision, iconic design, and Swiss craftsmanship with Rolex luxury watches." />
+  <style>
+    :root {
+      --gold: #c5a773;
+      --gold-soft: #e7d4b2;
+      --black: #0a0a0a;
+      --charcoal: #121212;
+      --deep: #191919;
+      --white: #f5f5f5;
+      --muted: #b9b9b9;
+      --green: #006039;
+      --card: #151515;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
+      --radius: 14px;
+      --container: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at 80% -20%, #233127 0%, var(--black) 42%, #050505 100%);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--container));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(10, 10, 10, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .crown {
+      font-size: 1.4rem;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold-soft);
+    }
+
+    .burger {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--white);
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 90vh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      filter: saturate(0.9);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.2) 65%);
+      z-index: -1;
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 760px;
+      padding-block: 5rem;
+      animation: fadeUp 0.8s ease;
+    }
+
+    .tag {
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 4.1rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: #dedede;
+      margin-bottom: 2rem;
+      font-size: 1.06rem;
+    }
+
+    .cta-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.8rem 1.3rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 0.95rem;
+    }
+
+    .btn-gold {
+      background: linear-gradient(150deg, #d1b07b, #a98a59);
+      color: #1f1506;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: var(--white);
+    }
+
+    .btn-dark:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    section {
+      padding: 5.3rem 0;
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+      margin-bottom: 0.65rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+    }
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .watch-card {
+      background: linear-gradient(160deg, #1a1a1a, #101010);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .watch-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(231, 212, 178, 0.6);
+    }
+
+    .watch-image {
+      height: 280px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .watch-info {
+      padding: 1rem;
+    }
+
+    .watch-info h3 {
+      margin-bottom: 0.35rem;
+    }
+
+    .watch-info p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .price {
+      color: var(--gold-soft);
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      color: #f4e1c0;
+      border: 1px solid rgba(244, 225, 192, 0.3);
+      border-radius: 999px;
+      padding: 0.2rem 0.55rem;
+      display: inline-block;
+    }
+
+    .craftsmanship {
+      background: linear-gradient(180deg, rgba(16, 16, 16, 0.8), rgba(11, 11, 11, 0.95));
+      border-block: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .craft-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.4rem;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 0.9rem;
+    }
+
+    .feature-list li {
+      color: #d4d4d4;
+      border-left: 2px solid rgba(197, 167, 115, 0.7);
+      padding-left: 0.7rem;
+    }
+
+    .stats {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .stat {
+      display: grid;
+      gap: 0.2rem;
+      padding: 0.85rem;
+      border-radius: 10px;
+      background: #0e0e0e;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .stat strong {
+      font-size: 1.3rem;
+      color: var(--gold-soft);
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 1.2rem;
+      padding-left: 1.2rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0.2rem;
+      top: 0.1rem;
+      bottom: 0.1rem;
+      width: 2px;
+      background: rgba(197, 167, 115, 0.5);
+    }
+
+    .timeline-item {
+      margin-bottom: 0.95rem;
+    }
+
+    .timeline-item h4 {
+      color: var(--gold-soft);
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .service {
+      padding: 1rem;
+      border-radius: var(--radius);
+      background: #121212;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .service h4 {
+      margin-bottom: 0.45rem;
+    }
+
+    .service p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .testimonials {
+      background: #0f0f0f;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #141414;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      padding: 2rem;
+    }
+
+    .quote {
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      margin-bottom: 0.8rem;
+      color: #efefef;
+    }
+
+    .author {
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    .slider-controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.55rem;
+      margin-top: 0.8rem;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #151515;
+      color: #f2f2f2;
+      cursor: pointer;
+    }
+
+    .faq-grid {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .faq-item {
+      background: #131313;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: var(--white);
+      padding: 0.95rem 1rem;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      color: var(--muted);
+      padding: 0 1rem;
+      font-size: 0.93rem;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 160px;
+      padding-bottom: 0.9rem;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .contact-card {
+      background: #131313;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+
+    .contact-meta p {
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.85rem;
+    }
+
+    label {
+      display: inline-block;
+      margin-bottom: 0.35rem;
+      color: #ddd;
+      font-size: 0.92rem;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.72rem 0.8rem;
+      border-radius: 9px;
+      background: #0b0b0b;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f4f4f4;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: rgba(231, 212, 178, 0.8);
+      box-shadow: 0 0 0 3px rgba(231, 212, 178, 0.12);
+    }
+
+    .form-msg {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      min-height: 1.2rem;
+    }
+
+    .form-msg.success {
+      color: var(--success);
+    }
+
+    .form-msg.error {
+      color: var(--danger);
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1.25rem 0 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .to-top {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(140deg, #d2b47f, #9c7f50);
+      color: #1a1307;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      font-weight: 700;
+    }
+
+    .to-top.show {
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .collections-grid,
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .craft-grid,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 73px;
+        left: 0;
+        right: 0;
+        background: #0f0f0f;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem 0;
+        display: none;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .burger {
+        display: inline-grid;
+        place-items: center;
+      }
+    }
+
+    @media (max-width: 620px) {
+      section {
+        padding: 4.2rem 0;
+      }
+
+      .collections-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <span class="crown">♛</span>
+        <span>Rolex</span>
+      </a>
+      <nav id="navLinks" class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#collections">Collections</a>
+        <a href="#craftsmanship">Craftsmanship</a>
+        <a href="#heritage">Heritage</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata">
+        <source src="rolex video.webm" type="video/webm" />
+      </video>
+      <div class="container hero-content">
+        <p class="tag">Since 1905 · Timeless Excellence</p>
+        <h1>Crafted for Those Who Define Time</h1>
+        <p>
+          Explore iconic Swiss watchmaking, engineered for precision and designed to become a legacy.
+          Discover Rolex collections built to endure generations.
+        </p>
+        <div class="cta-wrap">
+          <a class="btn btn-gold" href="#collections">Explore Collection</a>
+          <a class="btn btn-dark" href="#contact">Book a Private Viewing</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="collections">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Signature Collections</h2>
+          <p>
+            From deep-sea exploration to elegant formalwear, each Rolex collection is designed around
+            purpose, prestige, and unparalleled reliability.
+          </p>
+        </div>
+
+        <div class="collections-grid">
+          <article class="watch-card reveal">
+            <div class="watch-image" style="background-image: url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=80');"></div>
+            <div class="watch-info">
+              <h3>Submariner</h3>
+              <p>The benchmark diver's watch, blending rugged capability with unmistakable elegance.</p>
+              <span class="price">$10,900</span>
+              <span class="pill">Waterproof to 300m</span>
+            </div>
+          </article>
+
+          <article class="watch-card reveal">
+            <div class="watch-image" style="background-image: url('https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=900&q=80');"></div>
+            <div class="watch-info">
+              <h3>Day-Date</h3>
+              <p>A symbol of distinction known as the watch of world leaders and visionaries.</p>
+              <span class="price">$38,500</span>
+              <span class="pill">18 ct Gold Case</span>
+            </div>
+          </article>
+
+          <article class="watch-card reveal">
+            <div class="watch-image" style="background-image: url('https://images.unsplash.com/photo-1604242692760-2f7b0c26856d?auto=format&fit=crop&w=900&q=80');"></div>
+            <div class="watch-info">
+              <h3>Cosmograph Daytona</h3>
+              <p>Built for speed and precision, legendary on racetracks and beyond.</p>
+              <span class="price">$15,100</span>
+              <span class="pill">Chronograph Excellence</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="craftsmanship" class="craftsmanship">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Master Craftsmanship</h2>
+          <p>
+            Every component is developed in-house and tested to the highest standards, from movement
+            architecture to finishing details.
+          </p>
+        </div>
+
+        <div class="craft-grid">
+          <div class="panel reveal">
+            <h3>In-House Innovation</h3>
+            <ul class="feature-list">
+              <li>Perpetual self-winding movement with chronometric precision.</li>
+              <li>Oyster case architecture for robust water and dust resistance.</li>
+              <li>Proprietary alloys and materials for beauty and durability.</li>
+              <li>Rigorous quality control before every release.</li>
+            </ul>
+            <div class="timeline">
+              <div class="timeline-item">
+                <h4>1905</h4>
+                <p>Rolex is founded with a vision for precision wristwatches.</p>
+              </div>
+              <div class="timeline-item">
+                <h4>1926</h4>
+                <p>Launch of the first waterproof Oyster case.</p>
+              </div>
+              <div class="timeline-item">
+                <h4>Today</h4>
+                <p>Global icon of performance, reliability, and timeless luxury.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel stats reveal">
+            <div class="stat">
+              <strong>+2 / -2 sec</strong>
+              <span>Superlative Chronometer precision per day</span>
+            </div>
+            <div class="stat">
+              <strong>14+ Labs</strong>
+              <span>Advanced research and testing facilities</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>In-house assembled and certified</span>
+            </div>
+            <div class="stat">
+              <strong>70 hrs</strong>
+              <span>Power reserve in select calibers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="heritage">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Heritage & Legacy</h2>
+          <p>
+            Rolex has accompanied explorers, athletes, and pioneers across history, defining an enduring
+            standard for achievement and reliability.
+          </p>
+        </div>
+        <div class="services-grid">
+          <article class="service reveal">
+            <h4>Exploration</h4>
+            <p>Trusted in deep-sea missions and high-altitude expeditions worldwide.</p>
+          </article>
+          <article class="service reveal">
+            <h4>Motorsport</h4>
+            <p>Precision timing on premier circuits with an enduring racing spirit.</p>
+          </article>
+          <article class="service reveal">
+            <h4>Tennis & Golf</h4>
+            <p>Official partner at elite tournaments where excellence is expected.</p>
+          </article>
+          <article class="service reveal">
+            <h4>Arts & Culture</h4>
+            <p>Supporting masters of music, architecture, cinema, and creative craft.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>What Collectors Say</h2>
+          <p>Experiences shared by enthusiasts and long-term Rolex owners around the world.</p>
+        </div>
+
+        <div class="slider reveal">
+          <div class="slides" id="slides">
+            <article class="slide">
+              <p class="quote">"My Submariner has been flawless for years - equally perfect underwater and at formal events."</p>
+              <p class="author">- Daniel R., Professional Diver</p>
+            </article>
+            <article class="slide">
+              <p class="quote">"The Day-Date is more than a watch; it's a legacy piece that marks every milestone in my life."</p>
+              <p class="author">- Sofia M., Entrepreneur</p>
+            </article>
+            <article class="slide">
+              <p class="quote">"A Daytona on the wrist feels like pure engineering excellence wrapped in timeless design."</p>
+              <p class="author">- Marco T., Motorsport Enthusiast</p>
+            </article>
+          </div>
+        </div>
+        <div class="slider-controls">
+          <button class="icon-btn" id="prevSlide" aria-label="Previous testimonial">←</button>
+          <button class="icon-btn" id="nextSlide" aria-label="Next testimonial">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Frequently Asked Questions</h2>
+          <p>Everything you need to know before choosing your next Rolex timepiece.</p>
+        </div>
+        <div class="faq-grid">
+          <article class="faq-item reveal">
+            <button class="faq-q">Are Rolex watches a good long-term investment? <span>+</span></button>
+            <div class="faq-a">
+              <p>Many Rolex models hold strong value over time due to demand, craftsmanship, and limited availability.</p>
+            </div>
+          </article>
+          <article class="faq-item reveal">
+            <button class="faq-q">How often should a Rolex be serviced? <span>+</span></button>
+            <div class="faq-a">
+              <p>Rolex generally recommends service approximately every 10 years, depending on usage and model condition.</p>
+            </div>
+          </article>
+          <article class="faq-item reveal">
+            <button class="faq-q">Do you provide authenticity verification? <span>+</span></button>
+            <div class="faq-a">
+              <p>Yes. Every purchase includes official documentation and professional authenticity verification.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Services & Care</h2>
+          <p>Preserve your Rolex with expert support throughout ownership.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service reveal">
+            <h4>Maintenance</h4>
+            <p>Comprehensive inspection, cleaning, and movement servicing.</p>
+          </article>
+          <article class="service reveal">
+            <h4>Bracelet Adjustment</h4>
+            <p>Precise fitting for comfort, performance, and daily wear.</p>
+          </article>
+          <article class="service reveal">
+            <h4>Authentication</h4>
+            <p>Complete verification and documentation for peace of mind.</p>
+          </article>
+          <article class="service reveal">
+            <h4>Private Advisory</h4>
+            <p>Tailored guidance for collecting, gifting, or upgrading your watch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Book a Rolex Consultation</h2>
+          <p>Connect with our team for private appointments, availability, and bespoke recommendations.</p>
+        </div>
+
+        <div class="contact-wrap">
+          <div class="contact-card contact-meta reveal">
+            <h2>Visit Our Boutique</h2>
+            <p><strong>Address:</strong> State View Building209 Luxury Avenue, DHA Raya ,Lahore </p>
+            <p><strong>Phone:</strong> +92 3323015860</p>
+            <p><strong>Email:</strong> concierge@rolex-showcase.com</p>
+            <p><strong>Hours:</strong> Mon-Sat, 10:00 AM - 7:00 PM</p>
+            <p>
+              Experience our collections in person and receive one-on-one guidance from certified
+              watch specialists.
+            </p>
+          </div>
+
+          <form class="contact-card reveal" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="interest">Collection of Interest</label>
+              <select id="interest" name="interest" required>
+                <option value="">Select a collection</option>
+                <option>Submariner</option>
+                <option>Day-Date</option>
+                <option>Cosmograph Daytona</option>
+                <option>GMT-Master II</option>
+                <option>Yacht-Master</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell us what you're looking for" required></textarea>
+            </div>
+            <button class="btn btn-gold" type="submit">Request Appointment</button>
+            <p id="formMsg" class="form-msg" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <p>© <span id="year"></span> Rolex Showcase. All rights reserved.</p>
+      <p>Designed with precision and timeless luxury.</p>
+    </div>
+  </footer>
+
+  <button id="toTop" class="to-top" aria-label="Back to top">↑</button>
+
+  <script>
+    const burger = document.getElementById("burger");
+    const navLinks = document.getElementById("navLinks");
+    const navAnchors = [...document.querySelectorAll(".nav-links a")];
+    const sections = [...document.querySelectorAll("main section[id]")];
+    const toTop = document.getElementById("toTop");
+    const year = document.getElementById("year");
+    const revealEls = document.querySelectorAll(".reveal");
+    const faqItems = document.querySelectorAll(".faq-item");
+    const slides = document.getElementById("slides");
+    const prevSlide = document.getElementById("prevSlide");
+    const nextSlide = document.getElementById("nextSlide");
+    const contactForm = document.getElementById("contactForm");
+    const formMsg = document.getElementById("formMsg");
+
+    let currentSlide = 0;
+    const totalSlides = slides ? slides.children.length : 0;
+    let autoSlideTimer;
+
+    if (year) {
+      year.textContent = String(new Date().getFullYear());
+    }
+
+    if (burger && navLinks) {
+      burger.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+      });
+    }
+
+    navAnchors.forEach((anchor) => {
+      anchor.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+      });
+    });
+
+    const updateActiveNav = () => {
+      const scrollY = window.scrollY + 120;
+      sections.forEach((section) => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        const id = section.getAttribute("id");
+
+        if (scrollY >= top && scrollY < top + height) {
+          navAnchors.forEach((a) => a.classList.remove("active"));
+          const match = navAnchors.find((a) => a.getAttribute("href") === "#" + id);
+          if (match) match.classList.add("active");
+        }
+      });
+    };
+
+    const updateToTop = () => {
+      if (window.scrollY > 500) {
+        toTop.classList.add("show");
+      } else {
+        toTop.classList.remove("show");
+      }
+    };
+
+    window.addEventListener("scroll", () => {
+      updateActiveNav();
+      updateToTop();
+    });
+
+    if (toTop) {
+      toTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    revealEls.forEach((el) => revealObserver.observe(el));
+
+    faqItems.forEach((item) => {
+      const button = item.querySelector(".faq-q");
+      if (!button) return;
+
+      button.addEventListener("click", () => {
+        const open = item.classList.contains("open");
+        faqItems.forEach((faq) => faq.classList.remove("open"));
+        if (!open) item.classList.add("open");
+      });
+    });
+
+    const goToSlide = (index) => {
+      if (!slides || totalSlides === 0) return;
+      currentSlide = (index + totalSlides) % totalSlides;
+      slides.style.transform = `translateX(${-currentSlide * 100}%)`;
+    };
+
+    const startAutoSlide = () => {
+      if (totalSlides <= 1) return;
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = setInterval(() => {
+        goToSlide(currentSlide + 1);
+      }, 5000);
+    };
+
+    if (prevSlide) {
+      prevSlide.addEventListener("click", () => {
+        goToSlide(currentSlide - 1);
+        startAutoSlide();
+      });
+    }
+
+    if (nextSlide) {
+      nextSlide.addEventListener("click", () => {
+        goToSlide(currentSlide + 1);
+        startAutoSlide();
+      });
+    }
+
+    goToSlide(0);
+    startAutoSlide();
+
+    if (contactForm) {
+      contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        formMsg.textContent = "";
+        formMsg.className = "form-msg";
+
+        const name = contactForm.name.value.trim();
+        const email = contactForm.email.value.trim();
+        const interest = contactForm.interest.value.trim();
+        const message = contactForm.message.value.trim();
+
+        if (!name || !email || !interest || !message) {
+          formMsg.textContent = "Please fill in all required fields.";
+          formMsg.classList.add("error");
+          return;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+          formMsg.textContent = "Please enter a valid email address.";
+          formMsg.classList.add("error");
+          return;
+        }
+
+        formMsg.textContent = "Thank you. Your appointment request has been submitted.";
+        formMsg.classList.add("success");
+        contactForm.reset();
+      });
+    }
+
+    updateActiveNav();
+    updateToTop();
+  </script>
+</body>
+</html>
